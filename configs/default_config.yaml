@@ -1,0 +1,41 @@
+app:
+  name: "CAI CyberSecAI"
+  version: "1.0.0"
+  debug: false
+
+ml:
+  model_path: "models/intrusion_detector.pkl"
+  threshold: 0.85
+  features:
+    - "packet_size"
+    - "flow_duration"
+    - "protocol_type"
+    - "entropy"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  rate_limit: "100/minute"
+  auth_token: "change_me_in_production"
+
+modules:
+  intrusion_detection:
+    enabled: true
+    sensitivity: "high"
+  malware_analysis:
+    enabled: true
+    max_file_size: 50000000
+  phishing:
+    enabled: true
+    check_typosquatting: true
+  vulnerability:
+    enabled: true
+    scan_timeout: 30
+  log_analysis:
+    enabled: true
+    retention_days: 30
+  threat_intel:
+    enabled: true
+    feeds:
+      - "alienvault"
+      - "abuse_ch"
