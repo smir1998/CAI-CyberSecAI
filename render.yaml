@@ -1,0 +1,24 @@
+# Render Deployment Configuration
+# Deploy at: https://render.com
+
+services:
+  - type: web
+    name: cai-cybersec-ai
+    env: python
+    region: oregon
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 8000
+      - key: API_AUTH_TOKEN
+        generateValue: true
+    disk:
+      name: logs-disk
+      mountPath: /app/logs
+      sizeGB: 1
+    healthCheckPath: /api/status
+    autoDeploy: true
